@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>3D Chess Game</title>
+    <meta charset="utf-8" />
+    <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
+    <meta property="og:image" content="assets/favicon.ico">
+    <meta name="description" content="A fully interactive 3D Chess Game built using Three.js and GSAP, featuring lifelike 3D chess pieces and smooth animations. The game is powered by chess.js for accurate chess rules and move validation, allowing players to enjoy a realistic chess experience directly in the browser.">
+    <meta property="og:title" content="3D Chess game">
+    <meta property="og:description" content="A fully interactive 3D Chess Game built using Three.js and GSAP, featuring lifelike 3D chess pieces and smooth animations. The game is powered by chess.js for accurate chess rules and move validation, allowing players to enjoy a realistic chess experience directly in the browser.">
+    <link rel="manifest" href="/assets/manifest-B0uhOsNd.json">
+    <link rel="icon" type="image/png" href="/assets/Logo192x192-BBpNRIEs.png">
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"
+    />
+    <style>
+      body {
+        background-color: #02184a;
+        color: #000;
+      }
+
+      a {
+        color: #2983ff;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./build/three.module.js",
+          "three/addons/": "./jsm/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-CM2-zHQV.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-naQMmUpf.css">
+  </head>
+
+  <body>
+    <button class="ViewPoint" id="btn-camera" aria-label="Change camera viewpoint">
+      <ion-icon name="color-wand-outline"></ion-icon>
+    </button>
+    <button class="Reset" id="btn-reset" aria-label="Restart the game">
+      <ion-icon name="refresh-outline"></ion-icon>
+    </button>
+    <div id="LoadingBox">
+      <p style="opacity: 0">Loader Text</p>
+      <p class="facts active none" style="opacity: 0;" id="factstemp">...</p>
+      <div id="LoadInnerText">
+        <div>
+          <button class="loadButton">Loading...</button>
+        </div>
+      </div>
+      <p id="facts" class="facts"></p>
+      <p id="fingers">...</p>
+    </div>
+    <div id="container"></div>
+
+    <div id="celebrate">
+      <button id="btn-celebrate" aria-label="Celebrate win">Celebrate</button>
+    </div>
+
+    <div id="promosion" >
+      
+    </div>
+
+    <div id="info"></div>
+
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

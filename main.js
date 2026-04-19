@@ -6,6 +6,13 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { KTX2Loader } from "./jsm/loaders/KTX2Loader.js";
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
+import { Chess } from 'chess.js';
+import gsap from 'gsap';
+import { StockfishBot } from './src/AI/StockfishBot.js';
+import { initUI } from './src/Utils/UIHelpers.js';
+
+const stockfishBot = new StockfishBot();
+let uiHelpers = null;
 
 let renderer, camera, scene, controls, pmremGenerator;
 let TurnDis=[];
@@ -171,37 +178,22 @@ async function smallBotMove() {
     alert('Game Over!');
     return;
   }
-  const bestMove = await askStockfishMove();
-  let out =bestMove[4]
-  out=((out)?out:"q")
-  console.log("Bot Moved: "+bestMove)
-  canMoveTo=[
-    {to: bestMove.slice(0, 2)},
-    {to: bestMove.slice(2, 4)}
-  ]
-  highlightMove();
-  setTimeout(() => {
-    PromotionCheck(bestMove.slice(0, 2), bestMove.slice(2, 4),out);
-  }, 700);
-}
-const engine = new Worker("stockfish/stockfish.js");
-
-
-
-function askStockfishMove() {
-  return new Promise((resolve) => {
-    const fen = game.fen();
-    engine.postMessage("position fen " + fen);
-    engine.postMessage("go movetime 2000");
-
-
-    engine.onmessage = function (event) {
-      if (typeof event.data === "string" && event.data.startsWith("bestmove")) {
-        const best = event.data.split(" ")[1];
-        resolve(best); 
-      }
-    };
-  });
+  try {
+    const bestMove = await stockfishBot.askStockfishMove(game.fen());
+    let out =bestMove[4]
+    out=((out)?out:"q")
+    console.log("Bot Moved: "+bestMove)
+    canMoveTo=[
+      {to: bestMove.slice(0, 2)},
+      {to: bestMove.slice(2, 4)}
+    ]
+    highlightMove();
+    setTimeout(() => {
+      PromotionCheck(bestMove.slice(0, 2), bestMove.slice(2, 4),out);
+    }, 700);
+  } catch(e) {
+    console.error("Stockfish Error:", e);
+  }
 }
 
 
@@ -339,10 +331,14 @@ function PromotionCheck(from,to,pro){
       const promosObj=document.getElementById("promosion")
       promosObj.classList.add("promot")
       promosObj.innerHTML=`
-        <button onclick="savePromotion('${from}','${to}','q')">♕ Queen</button>
-        <button onclick="savePromotion('${from}','${to}','r')">♖ Rook</button>
-        <button onclick="savePromotion('${from}','${to}','b')">♗ Bishop</button>
-        <button onclick="savePromotion('${from}','${to}','n')">♘ Knight</button>`;
+        <button id="promo-q">♕ Queen</button>
+        <button id="promo-r">♖ Rook</button>
+        <button id="promo-b">♗ Bishop</button>
+        <button id="promo-n">♘ Knight</button>`;
+      document.getElementById('promo-q').addEventListener('click', () => savePromotion(from,to,'q'));
+      document.getElementById('promo-r').addEventListener('click', () => savePromotion(from,to,'r'));
+      document.getElementById('promo-b').addEventListener('click', () => savePromotion(from,to,'b'));
+      document.getElementById('promo-n').addEventListener('click', () => savePromotion(from,to,'n'));
     return;
   }
   return MoveTo(from,to,promoPiece);
@@ -1305,9 +1301,10 @@ function load3D() {
 }
 
 function Start3DPage() {
-  document.getElementById(
-    "LoadInnerText"
-  ).innerHTML = `<div><button class="btn" onclick="active()"><i class="animation"></i>Start<i class="animation"></i></button></div>`;
+  document.getElementById("LoadInnerText").innerHTML = `<div><button id="btn-start" class="btn"><i class="animation"></i>Start<i class="animation"></i></button></div>`;
+  document.getElementById("btn-start").addEventListener("click", () => {
+    if (uiHelpers) uiHelpers.active();
+  });
 }
 function setBotMode(Mode){
   botMode=Mode
@@ -1345,10 +1342,11 @@ function CameraTop() {
 }
 
 
-window.load3D = load3D;
-window.CameraTop = CameraTop;
-window.setBotMode = setBotMode;
-window.WinnerShowCase=WinnerShowCase
-window.savePromotion=savePromotion
-window.ReloadGame=ReloadGame
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('btn-camera')?.addEventListener('click', CameraTop);
+  document.getElementById('btn-reset')?.addEventListener('click', ReloadGame);
+  document.getElementById('btn-celebrate')?.addEventListener('click', WinnerShowCase);
+  
+  uiHelpers = initUI(setBotMode, load3D);
+});
 
