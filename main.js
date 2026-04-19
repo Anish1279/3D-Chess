@@ -1034,7 +1034,7 @@ function load3D() {
   const manager = new THREE.LoadingManager();
   const tex = new THREE.TextureLoader(manager);
 
-  const dracoLoader = new DRACOLoader().setDecoderPath("jsm/libs/draco/gltf/");
+  const dracoLoader = new DRACOLoader().setDecoderPath("/draco/gltf/");
   const loader = new GLTFLoader(manager).setDRACOLoader(dracoLoader);
 
   const raycaster = new THREE.Raycaster();

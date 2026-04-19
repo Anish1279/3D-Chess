@@ -34,6 +34,7 @@ The project has been scaled into a pristine, enterprise-ready modular structure 
 │   ├── 📂 assets/        # Visual imagery, manifest icons, and 3D GLB Models
 │   ├── 📂 ktx2/          # High-fidelity Basis-transcoded textures and environment HDRI
 │   ├── 📂 basis/         # Essential KTX2 web-assembly GPU transcoders
+│   ├── 📂 draco/         # GLTF compression Draco decoders (WASM)
 │   └── 📄 manifest.json  # PWA Configuration bindings
 ├── 📂 src/               # Application-specific decoupled JavaScript modules
 │   ├── 🤖 AI/
