@@ -30,15 +30,18 @@ The project has been scaled into a pristine, enterprise-ready modular structure 
 
 ```text
 3D-Chess/
-├── 📂 assets/            # Static imagery, favicons, and manifest assets
-├── 📂 ktx2/              # High-fidelity Basis-transcoded textures and environment HDRI
+├── 📂 public/            # Static unbundled deployment assets
+│   ├── 📂 assets/        # Visual imagery, manifest icons, and 3D GLB Models
+│   ├── 📂 ktx2/          # High-fidelity Basis-transcoded textures and environment HDRI
+│   ├── 📂 basis/         # Essential KTX2 web-assembly GPU transcoders
+│   └── 📄 manifest.json  # PWA Configuration bindings
 ├── 📂 src/               # Application-specific decoupled JavaScript modules
 │   ├── 🤖 AI/
 │   │   └── StockfishBot.js # Web Worker abstraction mapping Stockfish messaging & promises
 │   └── 🛠️ Utils/
 │       └── UIHelpers.js    # DOM interaction handlers, shuffling facts, and menu views
 ├── 📂 stockfish/         # Localized Stockfish core engine scripts for offline AI calculations
-├── 📂 jsm/               # Three.js localized addons (Loaders, Controls, Decoders)
+├── 📂 jsm/               # Three.js localized addons (Loaders, Controls)
 ├── 📄 main.js            # The Core GPU Render Loop & Scene Initialization Hook
 ├── 📄 index.html         # Application Root and CSS DOM mappings
 ├── 📄 style.css          # Vanilla CSS utilizing glass-morphism and animation tokens

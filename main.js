@@ -97,7 +97,7 @@ function initializeEnvironment() {
   pmremGenerator = new THREE.PMREMGenerator(renderer);
 
   new EXRLoader()
-    .setPath('assets/') 
+    .setPath('/assets/') 
     .load('TheHdr.exr', function (texture) {
       const envMap = pmremGenerator.fromEquirectangular(texture).texture;
       scene.environment = envMap;
@@ -110,14 +110,14 @@ function initializeEnvironment() {
 
 function initializeLoaders() {
   textureKey = {
-    Floor:"ktx2/Background.ktx2",
-    Black:"ktx2/BlackPiece.ktx2",
-    Others:"ktx2/Others.ktx2",
-    Square:"ktx2/TheSquares.ktx2",
-    Tables:"ktx2/TheWoods.ktx2",
-    White:"ktx2/WhitePicese.ktx2",
-    TheFlowers:"ktx2/SideItemsGrass.ktx2",
-    SideItems:"ktx2/NewSideItems.ktx2"
+    Floor:"/ktx2/Background.ktx2",
+    Black:"/ktx2/BlackPiece.ktx2",
+    Others:"/ktx2/Others.ktx2",
+    Square:"/ktx2/TheSquares.ktx2",
+    Tables:"/ktx2/TheWoods.ktx2",
+    White:"/ktx2/WhitePicese.ktx2",
+    TheFlowers:"/ktx2/SideItemsGrass.ktx2",
+    SideItems:"/ktx2/NewSideItems.ktx2"
   };
 
   links = {
@@ -1041,11 +1041,11 @@ function load3D() {
   const stats = new Stats();
 
   const ktx2Loader = new KTX2Loader()
-    .setTranscoderPath("jsm/libs/basis/")
+    .setTranscoderPath("/basis/")
     .detectSupport(renderer);
 
     loader.load(
-      "assets/ChessGLB.glb",
+      "/assets/ChessGLB.glb",
       (gltf) => {
         const model = gltf.scene;
         model.position.set(0, -1, 0);
