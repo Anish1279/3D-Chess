@@ -23,7 +23,7 @@ A fully interactive 3D Chess Game built using **Three.js** and **GSAP**, featuri
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/mrabhin03/3D-Chess-Game.git
+git clone https://github.com/Anish1279/3D-Chess.git
 ```
 
 2. Open `index.html` in a browser (no server required, but a local server is recommended for full functionality).
